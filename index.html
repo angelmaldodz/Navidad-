@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Feliz Navidad Familia</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Georgia, serif;
+    background: linear-gradient(160deg, #071d18, #123d2d, #071d18);
+    color: white;
+    text-align: center;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+.contenedor {
+    max-width: 500px;
+    margin: auto;
+    padding: 25px 18px 40px;
+    position: relative;
+    z-index: 2;
+}
+
+.decoracion {
+    color: #f5cf75;
+    font-size: 27px;
+    margin: 15px 0;
+}
+
+h1 {
+    color: #f6d68a;
+    font-size: 38px;
+    line-height: 1.2;
+    margin: 15px 0;
+    text-shadow: 0 0 15px #c99a43;
+}
+
+.subtitulo {
+    font-size: 17px;
+    color: #e8e5d8;
+    margin-bottom: 25px;
+}
+
+/* CARRUSEL */
+
+.carrusel {
+    width: 100%;
+    max-width: 450px;
+    height: 350px;
+    margin: 30px auto;
+    position: relative;
+    overflow: hidden;
+    border: 3px solid #d6b568;
+    border-radius: 20px;
+    box-shadow: 0 0 20px #0008;
+    background: #183b2c;
+}
+
+.carrusel img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    position: absolute;
+    top: 0;
+    left: 0;
+    opacity: 0;
+    transition: opacity 1s;
+}
+
+.carrusel img.activa {
+    opacity: 1;
+}
+
+/* BOTON MUSICAL */
+
+.boton-musica {
+    margin: 25px auto;
+}
+
+.boton-musica button {
+    background: linear-gradient(135deg, #d6ad59, #f7df9c);
+    color: #183326;
+    width: 65px;
+    height: 65px;
+    border-radius: 50%;
+    font-size: 27px;
+    padding: 0;
+    border: 2px solid #f5d58b;
+    cursor: pointer;
+    box-shadow: 0 0 15px #d6ad5966;
+}
+
+/* MENSAJE */
+
+.mensaje {
+    background: #ffffff10;
+    border-radius: 18px;
+    padding: 23px 18px;
+    margin: 25px 0;
+    border: 1px solid #c9a75b;
+    line-height: 1.7;
+    font-size: 16px;
+    color: #f4eee0;
+}
+
+.mensaje h2 {
+    color: #f5d58b;
+    margin-bottom: 12px;
+    font-size: 24px;
+}
+
+/* BOTON FUEGOS */
+
+.boton-fuegos {
+    background: linear-gradient(135deg, #d6ad59, #f7df9c);
+    color: #183326;
+    border: none;
+    padding: 15px 25px;
+    border-radius: 30px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 10px;
+    box-shadow: 0 0 15px #d6ad5966;
+}
+
+.final {
+    color: #f5d58b;
+    margin-top: 30px;
+    font-size: 17px;
+}
+
+/* NIEVE */
+
+.nieve {
+    position: fixed;
+    top: -10px;
+    color: white;
+    font-size: 12px;
+    animation: caer linear infinite;
+    pointer-events: none;
+    z-index: 1;
+}
+
+@keyframes caer {
+    to {
+        transform: translateY(110vh);
+    }
+}
+
+/* FUEGOS ARTIFICIALES */
+
+canvas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 5;
+}
+
+@media (max-width: 400px) {
+    h1 {
+        font-size: 34px;
+    }
+
+    .carrusel {
+        height: 300px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="fuegos"></canvas>
+
+<div class="contenedor">
+
+    <div class="decoracion">✦ ❄ ✦</div>
+
+    <h1>¡Feliz Navidad,<br>familia!</h1>
+
+    <p class="subtitulo">
+    Que  diciembre les traiga ilusión, pay en sus vidas y amor en el corazón 
+    </p>
+
+    <div class="decoracion">🎄 ✨ 🎄</div>
+
+    <!-- CARRUSEL DE 5 FOTOS -->
+
+    <div class="carrusel">
+
+        <img src="f2.jfif" class="activa">
+        <img src="f1.jfif">
+        <img src="f3.jfif">
+        <img src="WhatsApp Image 2026-12-10 at 9.59.01 PM.jpeg">
+
+    </div>
+
+    <!-- BOTON DE MUSICA -->
+
+    <div class="boton-musica">
+
+        <audio id="cancion" loop>
+            <source src="Mi Burrito sabanero - Reggaeton Remix - Letra.mp3.mpeg"audio/mpeg">
+        </audio>
+
+        <button onclick="musica()" id="btnMusica">
+            🎵
+        </button>
+
+    </div>
+
+    <!-- MENSAJE -->
+
+    <div class="mensaje">
+
+        <h2>Un mensaje para todos</h2>
+
+        Que esta Navidad este llena de alegria, buenos momentos 
+        y muchas sonrisas. Y q nunca falten las raznoes para celebrar 
+        <br><br>
+
+        Reunamonos este 24 de Diciembre 
+
+        <br><br>
+
+
+    </div>
+
+    <!-- BOTON DE FUEGOS -->
+
+    <button class="boton-fuegos" onclick="lanzarFuegos()">
+        🎆 ¡Encender fuegos artificiales!
+    </button>
+
+    <div class="final">
+        ✨ Con mucho cariño, Feliz Navidad ✨
+    </div>
+
+    <div class="decoracion">🎄 ❤️ 🎄</div>
+
+</div>
+
+<script>
+
+// CARRUSEL AUTOMATICO
+
+const fotos = document.querySelectorAll(".carrusel img");
+let actual = 0;
+
+setInterval(() => {
+
+    fotos[actual].classList.remove("activa");
+
+    actual = (actual + 1) % fotos.length;
+
+    fotos[actual].classList.add("activa");
+
+}, 3000);
+
+
+// MUSICA
+
+function musica() {
+
+    const audio = document.getElementById("cancion");
+    const boton = document.getElementById("btnMusica");
+
+    if (audio.paused) {
+
+        audio.play();
+        boton.innerHTML = "⏸️";
+
+    } else {
+
+        audio.pause();
+        boton.innerHTML = "🎵";
+
+    }
+
+}
+
+
+// NIEVE
+
+function crearNieve() {
+
+    const nieve = document.createElement("div");
+
+    nieve.className = "nieve";
+    nieve.innerHTML = "❄";
+
+    nieve.style.left = Math.random() * 100 + "vw";
+    nieve.style.animationDuration = (5 + Math.random() * 6) + "s";
+    nieve.style.opacity = Math.random();
+
+    document.body.appendChild(nieve);
+
+    setTimeout(() => {
+        nieve.remove();
+    }, 11000);
+
+}
+
+setInterval(crearNieve, 450);
+
+
+// FUEGOS ARTIFICIALES
+
+const canvas = document.getElementById("fuegos");
+const ctx = canvas.getContext("2d");
+
+function ajustarCanvas() {
+
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+}
+
+ajustarCanvas();
+
+window.addEventListener("resize", ajustarCanvas);
+
+let particulas = [];
+
+function lanzarFuegos() {
+
+    for (let i = 0; i < 5; i++) {
+
+        let x = Math.random() * canvas.width;
+        let y = Math.random() * canvas.height * 0.6;
+
+        for (let j = 0; j < 65; j++) {
+
+            let angulo = Math.random() * Math.PI * 2;
+            let velocidad = Math.random() * 5 + 1;
+
+            particulas.push({
+
+                x: x,
+                y: y,
+                vx: Math.cos(angulo) * velocidad,
+                vy: Math.sin(angulo) * velocidad,
+                vida: 90,
+
+                color: ["#ffd700", "#ff4444", "#ffffff",
+                "#55ff99", "#ff8c42"][
+                Math.floor(Math.random() * 5)]
+
+            });
+
+        }
+
+    }
+
+}
+
+function animar() {
+
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    particulas.forEach((p, i) => {
+
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.035;
+        p.vida--;
+
+        ctx.globalAlpha = p.vida / 90;
+        ctx.fillStyle = p.color;
+
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, 2.5, 0, Math.PI * 2);
+        ctx.fill();
+
+        if (p.vida <= 0) {
+            particulas.splice(i, 1);
+        }
+
+    });
+
+    ctx.globalAlpha = 1;
+
+    requestAnimationFrame(animar);
+
+}
+
+animar();
+
+</script>
+
+</body>
+</html>
